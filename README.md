@@ -53,7 +53,8 @@ Needs Python 3.10+, git and [pipx](https://pipx.pypa.io).
 ```
 pipx install agent-lineup
 cd your-repo
-lineup init
+lineup init                    # both agents
+lineup init --agent claude     # or --agent codex, just one
 ```
 
 `lineup init` shows the hooks it will add and asks first. Then start a new agent session.
@@ -63,7 +64,6 @@ Codex users: run `/hooks` in Codex and trust the lineup hooks.
 <summary>No pipx, upgrading, uninstalling</summary>
 
 - **No pipx:** `python -m pip install --user pipx`, then `python -m pipx ensurepath`, then open a new terminal.
-- **One agent only:** `lineup init --agent claude` or `lineup init --agent codex`.
 - **Upgrade:** `pipx upgrade agent-lineup`, then run `lineup init` again in each repo.
 - **Uninstall:** `lineup init --remove` in each repo, then `pipx uninstall agent-lineup`.
 
@@ -74,12 +74,15 @@ Codex users: run `/hooks` in Codex and trust the lineup hooks.
 | Command | What it does |
 |---|---|
 | `lineup risky` | Scores every changed file HIGH, MED or LOW, with the rule behind it |
-| `lineup rollback 2 3` | Undoes files by ID or name. Your current version is backed up first |
+| `lineup rollback 2 auth.py` | Undoes files by ID or name. Your current version is backed up first |
 | `lineup diff` | What changed since the session started, with a short AI summary |
+| *Scope* (automatic) | Flags a sensitive file your request never mentioned. Shown in `risky` |
+| *Claims* (automatic) | Flags a sensitive file the agent's reply never named, or a file it says it changed but didn't. Shown in `risky` |
 | `lineup dismiss 2` | Says a Scope or Claims flag was wrong |
 | `lineup init` | Adds the hooks (`--remove` takes them out) |
-| `lineup note "..."` | Saves a short note for feedback. Secrets become `[REDACTED]` |
+| `lineup note "..."` | Saves a short note for feedback. Secrets become `[REDACTED]`. `--list` shows them |
 | `lineup report` | Usage counts for feedback. `--export` writes a file to send |
+| `lineup --version` | Shows your lineup version |
 
 ## What it catches
 
