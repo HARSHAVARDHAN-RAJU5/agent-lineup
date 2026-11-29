@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 (in progress)
+
+- **Test scores:** a test edited together with its code file will score LOW instead of MED.
+- **Test names:** Kotlin, Java and C++ test files (like `ParserTest.kt`) will link to their code file.
+- **Usage log:** test edits are counted under their own rule type, not "other".
+- **Session start on Windows:** fix a hook error when two sessions start at once.
+- **Handoff file:** lineup keeps a short summary of the session for the next agent session, without using AI tokens.
+
 ## 0.1.1 (2026-11-14)
 
 - **Codex on Windows:** the hooks failed with "exit code 1", because Codex runs them in PowerShell 5.1, which rejects `||`. On Windows, `lineup init` now writes them as `cmd /c "lineup hook … || echo {}"`. Running `init` again replaces the 0.1.0 lines instead of adding a second set, and `init --remove` removes both forms. Claude Code hooks and Mac/Linux hooks are unchanged.
