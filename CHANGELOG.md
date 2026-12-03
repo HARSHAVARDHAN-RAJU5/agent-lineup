@@ -8,6 +8,18 @@
 - **Session start on Windows:** fix a hook error when two sessions start at once.
 - **Handoff file:** lineup keeps a short summary of the session for the next agent session, without using AI tokens.
 
+### Known issues (found in 0.1.1)
+
+- **Branch switch:** lineup treats it as a commit. Rollback can then restore the wrong version and lose your own uncommitted edits.
+- **C++ and Kotlin tests:** some removed checks, deleted tests and added skips get MED instead of HIGH.
+- **Committed changes:** a risky file edited and committed in the same reply gets no ⚠ warning, and Scope and Claims don't check it.
+- **End of reply on Windows:** the hook can fail with a PermissionError, so a warning may be missed.
+- **Deleted functions:** in C++ and Kotlin, deleting a function that's still used gets LOW instead of HIGH.
+- **Build files:** `build.gradle`, `CMakeLists.txt` and `AndroidManifest.xml` get LOW, and Scope skips them.
+- **Test files:** some C++ and Kotlin tests outside a test folder count as normal code, and every file inside one counts as a test.
+- **False auth flags:** a file can get HIGH only because its name has "session".
+- **Export:** resumed sessions count as new ones, AI tokens look too low, and "the agent said it changed a file, but didn't" is missing.
+
 ## 0.1.1 (2026-11-14)
 
 - **Codex on Windows:** the hooks failed with "exit code 1", because Codex runs them in PowerShell 5.1, which rejects `||`. On Windows, `lineup init` now writes them as `cmd /c "lineup hook … || echo {}"`. Running `init` again replaces the 0.1.0 lines instead of adding a second set, and `init --remove` removes both forms. Claude Code hooks and Mac/Linux hooks are unchanged.
