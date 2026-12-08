@@ -151,6 +151,15 @@ def test_file_path_words_count_as_mentioned(project, monkeypatch, capsys):
     assert "scope" not in stop(monkeypatch, capsys, project)
 
 
+def test_build_files_are_scope_checked(project, monkeypatch, capsys):
+    say(monkeypatch, capsys, project, "turn the login button blue")
+    project.write("CMakeLists.txt", "project(app)\n")
+    assert "scope: CMakeLists.txt changed, but your request didn't mention config" in stop(monkeypatch, capsys, project)
+    say(monkeypatch, capsys, project, "fix the cmake build")
+    project.write("CMakeLists.txt", "project(app2)\n")
+    assert "scope" not in stop(monkeypatch, capsys, project)
+
+
 def test_yes_go_ahead_uses_the_request_before_it(project, monkeypatch, capsys):
     say(monkeypatch, capsys, project, "make the login button blue")
     stop(monkeypatch, capsys, project)  # the agent only asked a question: nothing changed, nothing checked

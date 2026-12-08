@@ -43,6 +43,10 @@ class Change:
 _TEST_DIRS = {"test", "tests", "__tests__", "spec", "specs"}
 _TEST_NAME = re.compile(r"(^test_.*\.py$|_test\.(py|go)$|\.(test|spec)\.[jt]sx?$|^conftest\.py$)")
 _SCHEMA = re.compile(r"(^|/)(migrations?|alembic)/|\.sql$|(^|/)schema\.(prisma|rb|sql)$|(^|/)db/schema")
+BUILD_FILES = {
+    "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", "cmakelists.txt",
+    "androidmanifest.xml",
+}
 _DOCS = re.compile(r"\.(md|rst|adoc)$|^docs?/|(^|/)(readme|changelog|license)(\.\w+)?$", re.I)
 _CONFIG = re.compile(r"\.(ya?ml|toml|ini|cfg|conf)$|(^|/)dockerfile|(^|/)docker-compose|(^|/)\.github/|(^|/)\.claude/", re.I)
 _AUTH_WORDS = {
@@ -77,7 +81,7 @@ def file_kind(path):
         return "lockfile"
     if functions.is_dependency_file(path):
         return "dependencies"
-    if _CONFIG.search(path):
+    if _CONFIG.search(path) or name in BUILD_FILES:
         return "config"
     if _DOCS.search(path):
         return "docs"

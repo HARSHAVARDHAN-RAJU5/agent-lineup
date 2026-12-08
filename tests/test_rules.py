@@ -40,6 +40,20 @@ def test_one_rule_each(path, kind, level, reason):
     assert reason in reasons
 
 
+@pytest.mark.parametrize("path", [
+    "app/build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", "CMakeLists.txt",
+    "app/src/main/AndroidManifest.xml",
+])
+def test_build_files_count_as_config(path):
+    assert file_kind(path) == "config"
+    assert result(change(path)) == ("MED", ["config changed"])
+
+
+@pytest.mark.parametrize("path", ["src/build.py", "gradle_utils.kt", "cmake_helpers.py"])
+def test_code_with_build_words_stays_code(path):
+    assert file_kind(path) == "code"
+
+
 def test_highest_wins_and_every_reason_is_kept():
     level, reasons = result(change("auth/login.py", lines_removed=120))
     assert level == "HIGH"

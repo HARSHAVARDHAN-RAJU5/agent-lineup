@@ -6,6 +6,7 @@
 - **Test names:** Kotlin, Java and C++ test files (like `ParserTest.kt`) will link to their code file.
 - **Usage log:** test edits are counted under their own rule type, not "other".
 - **Session start on Windows:** fix a hook error when two sessions start at once.
+- **Build files:** `build.gradle`, `settings.gradle`, `CMakeLists.txt` and `AndroidManifest.xml` count as config: MED, and Scope checks them.
 - **Handoff file:** lineup keeps a short summary of the session for the next agent session, without using AI tokens.
 
 ### Known issues (found in 0.1.1)
@@ -15,7 +16,6 @@
 - **Committed changes:** a risky file edited and committed in the same reply gets no ⚠ warning, and Scope and Claims don't check it.
 - **End of reply on Windows:** the hook can fail with a PermissionError, so a warning may be missed.
 - **Deleted functions:** in C++ and Kotlin, deleting a function that's still used gets LOW instead of HIGH.
-- **Build files:** `build.gradle`, `CMakeLists.txt` and `AndroidManifest.xml` get LOW, and Scope skips them.
 - **Test files:** some C++ and Kotlin tests outside a test folder count as normal code, and every file inside one counts as a test.
 - **False auth flags:** a file can get HIGH only because its name has "session".
 - **Export:** resumed sessions count as new ones, AI tokens look too low, and "the agent said it changed a file, but didn't" is missing.
