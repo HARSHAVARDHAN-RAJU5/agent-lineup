@@ -42,7 +42,8 @@ def commands(data, event):
 
 # ---- init ----
 
-def test_init_writes_local_claude_and_codex_files_kept_out_of_git(project, capsys):
+def test_init_writes_local_claude_and_codex_files_kept_out_of_git(project, capsys, monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "no-global-ignore"))  # a global ignore would skip the exclude
     code, out = init(capsys, "--yes")
     assert code == 0
     claude = read(project, CLAUDE)
