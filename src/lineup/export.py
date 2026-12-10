@@ -42,6 +42,7 @@ def report_rows(s):
                       f"failed {r.get('failed', 0)}, nothing to do {r.get('nothing_to_do', 0)}"),
         ("AI summaries", ai),
         ("Flags dismissed as wrong", f"scope {s['dismissed']['scope']}, claims {s['dismissed']['claims']}"),
+        ("Agent said it changed a file that didn't change", s["claims_unchanged"]),
         ("Hook errors", s["hook_errors"]),
     ]
 

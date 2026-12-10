@@ -145,6 +145,16 @@ def test_said_changed_but_unchanged_is_a_note_only(project, monkeypatch, capsys)
     ]
 
 
+def test_report_and_export_count_said_but_unchanged(project, monkeypatch, capsys):
+    project.write("src/button.js", "color = 'blue'\n")
+    stop(monkeypatch, capsys, project, "Made the button blue in button.js and updated utils.py too.")
+    _, out = run(capsys, "report")
+    assert re.search(r"Agent said it changed a file that didn't change +1", out)
+    run(capsys, "report", "--export")
+    text = (project.root / "lineup-notes.md").read_text(encoding="utf-8")
+    assert "| Agent said it changed a file that didn't change | 1 |" in text and "utils.py" not in text
+
+
 def test_names_not_in_the_repo_are_ignored(project, monkeypatch, capsys):
     project.write("src/button.js", "color = 'blue'\n")
     assert "claims" not in stop(monkeypatch, capsys, project, "Updated button.js and created newthing.py.")

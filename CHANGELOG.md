@@ -7,6 +7,7 @@
 - **Usage log:** test edits are counted under their own rule type, not "other".
 - **Session start on Windows:** fix a hook error when two sessions start at once.
 - **Build files:** `build.gradle`, `settings.gradle`, `CMakeLists.txt` and `AndroidManifest.xml` count as config: MED, and Scope checks them.
+- **Report and export:** count how often the agent said it changed a file that didn't change.
 - **Handoff file:** lineup keeps a short summary of the session for the next agent session, without using AI tokens.
 
 ### Known issues (found in 0.1.1)
@@ -18,7 +19,7 @@
 - **Deleted functions:** in C++ and Kotlin, deleting a function that's still used gets LOW instead of HIGH.
 - **Test files:** some C++ and Kotlin tests outside a test folder count as normal code, and every file inside one counts as a test.
 - **False auth flags:** a file can get HIGH only because its name has "session".
-- **Export:** resumed sessions count as new ones, AI tokens look too low, and "the agent said it changed a file, but didn't" is missing.
+- **Export:** resumed sessions count as new ones, and AI tokens look too low.
 
 ## 0.1.1 (2026-11-14)
 

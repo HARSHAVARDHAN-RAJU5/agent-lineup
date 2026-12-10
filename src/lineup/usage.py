@@ -201,6 +201,7 @@ def summarize(events):
         "hook_errors": count("hook_error"),
         "dismissed": {k: sum(1 for e in events if e.get("event") == "dismiss" and e.get("kind") == k)
                       for k in ("scope", "claims")},
+        "claims_unchanged": sum(_int(e.get("claims_unchanged")) for e in replies),
         "os": last.get("os"), "python": last.get("python"), "lineup": last.get("lineup"),
     }
 
